@@ -10,13 +10,11 @@ $ssl = getenv('DB_SSL') === '1';
 $link = mysqli_init();
 
 if ($ssl) {
-    $caFile = '/etc/secrets/ca.pem';
+   $caFile = '/etc/secrets/ca.pem';
 
-    if (!file_exists($caFile)) {
-        die("SSL certificate not found.");
-    }
-
-    $link->ssl_set(NULL, NULL, $caFile, NULL, NULL);
+if (!is_file($caFile) || !is_readable($caFile)) {
+    die("CA certificate is missing or unreadable.");
+}    $link->ssl_set(NULL, NULL, $caFile, NULL, NULL);
 }
 
 if (!$link->real_connect(
