@@ -1,4 +1,6 @@
+
 <?php
+
 define('DB_SERVER', getenv('DB_HOST'));
 define('DB_USERNAME', getenv('DB_USER'));
 define('DB_PASSWORD', getenv('DB_PASSWORD'));
@@ -10,11 +12,13 @@ $ssl = getenv('DB_SSL') === '1';
 $link = mysqli_init();
 
 if ($ssl) {
-  $caFile = __DIR__ . '/ca.pem';
+    $caFile = __DIR__ . '/ca.pem';
 
-if (!is_file($caFile) || !is_readable($caFile)) {
-    die("CA certificate is missing or unreadable at: " . $caFile);
-}}    $link->ssl_set(NULL, NULL, $caFile, NULL, NULL);
+    if (!is_file($caFile) || !is_readable($caFile)) {
+        die("CA certificate is missing or unreadable at: " . $caFile);
+    }
+
+    $link->ssl_set(NULL, NULL, $caFile, NULL, NULL);
 }
 
 if (!$link->real_connect(
@@ -28,4 +32,5 @@ if (!$link->real_connect(
 )) {
     die("Database connection failed: " . $link->connect_error);
 }
+
 ?>
