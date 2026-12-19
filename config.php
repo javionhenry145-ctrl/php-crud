@@ -1,4 +1,3 @@
-
 <?php
 define('DB_SERVER', getenv('DB_HOST'));
 define('DB_USERNAME', getenv('DB_USER'));
@@ -11,7 +10,13 @@ $ssl = getenv('DB_SSL') === '1';
 $link = mysqli_init();
 
 if ($ssl) {
-    $link->ssl_set(NULL, NULL, __DIR__ . '/ca.pem', NULL, NULL);
+    $caFile = '/etc/secrets/ca.pem';
+
+    if (!file_exists($caFile)) {
+        die("SSL certificate not found.");
+    }
+
+    $link->ssl_set(NULL, NULL, $caFile, NULL, NULL);
 }
 
 if (!$link->real_connect(
