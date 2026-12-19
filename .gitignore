@@ -1,0 +1,4 @@
+ca.pem
+.env
+.env.*
+!.env.example
