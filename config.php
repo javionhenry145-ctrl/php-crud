@@ -1,4 +1,3 @@
-
 <?php
 
 define('DB_SERVER', getenv('DB_HOST'));
@@ -15,7 +14,7 @@ if ($ssl) {
     $caFile = __DIR__ . '/ca.pem';
 
     if (!is_file($caFile) || !is_readable($caFile)) {
-        die("CA certificate is missing or unreadable at: " . $caFile);
+        die("CA certificate is missing or unreadable.");
     }
 
     $link->ssl_set(NULL, NULL, $caFile, NULL, NULL);
@@ -32,5 +31,3 @@ if (!$link->real_connect(
 )) {
     die("Database connection failed: " . $link->connect_error);
 }
-
-?>
